@@ -16,13 +16,13 @@ then
 	exit 2
 fi
 
-# By default, LDAP_DOMAIN=example.org and LDAP_ORGANISATION=Example Inc
-docker run --name test-$plugin -p 389:389 -d \
-	-e 'LDAP_ADMIN_PASSWORD=passpass' \
-	-v $(pwd)/ldif:/container/service/slapd/assets/config/bootstrap/ldif/custom \
-	osixia/openldap --copy-service
+docker run --name test-$plugin -p 389:3890 -d \
+    -e 'OPENLDAP_BOOTSTRAP_MONITOR=true' \
+    -e 'OPENLDAP_BOOTSTRAP_MONITOR_READONLY=true' \
+	-e 'OPENLDAP_BOOTSTRAP_MONITOR_READONLY_PASSWORD_HASHED={SSHA}pwokdQvwXE4qAnV5TRQ4/UZU8gBLOUF1' \
+	osixia/openldap:latest
 trap 'docker stop test-$plugin; docker rm test-$plugin; exit' EXIT
 sleep 10
 
 base_dn='dc=example,dc=org'
-exec $plugin -bind "cn=monitor,$base_dn" -pw passpass
+exec $plugin -bind "cn=readonly-monitor,$base_dn" -pw passpass
