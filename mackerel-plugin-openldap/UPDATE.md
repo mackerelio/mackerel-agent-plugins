@@ -6,7 +6,7 @@
 
 ## Steps
 
-* Run osixia/docker-openldap with ldif files under **ldif/** directory.
+* Run osixia/docker-openldap with some options. (see test.sh)
 * Run the plugin standalone
 * Check the exit code
 
