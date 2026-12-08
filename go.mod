@@ -26,7 +26,7 @@ require (
 	github.com/lib/pq v1.12.3
 	github.com/mackerelio/go-mackerel-plugin v0.1.6
 	github.com/mackerelio/go-mackerel-plugin-helper v0.1.4
-	github.com/mackerelio/go-osstat v0.2.8
+	github.com/mackerelio/go-osstat v0.2.9
 	github.com/mackerelio/golib v1.2.2
 	github.com/mackerelio/mackerel-plugin-mongodb v1.2.1
 	github.com/mackerelio/mackerel-plugin-mysql v1.3.4
